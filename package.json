@@ -1,0 +1,32 @@
+{
+  "name": "05.sdet",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Namtran0410/SDET-trainee.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/Namtran0410/SDET-trainee/issues"
+  },
+  "homepage": "https://github.com/Namtran0410/SDET-trainee#readme",
+  "devDependencies": {
+    "@types/dotenv": "^6.1.1",
+    "@types/k6": "^2.4.0",
+    "@types/node": "^26.6.7",
+    "tsx": "^4.23.15"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "k6": "^0.0.0",
+    "zaproxy": "^2.0.0-rc.7"
+  }
+}
