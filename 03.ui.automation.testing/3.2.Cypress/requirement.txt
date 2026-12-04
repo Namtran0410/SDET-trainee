@@ -1,0 +1,29 @@
+# ============================================
+# CÀI ĐẶT CYPRESS (Node.js / npm)
+# Lưu ý: Cypress là package của npm, KHÔNG cài bằng pip.
+# File này chỉ là ghi chú các lệnh, chạy lần lượt trong terminal.
+# ============================================
+
+# 0. Yêu cầu: đã có Node.js và npm
+node -v
+npm -v
+
+# 1. Khởi tạo project (tạo package.json)
+npm init -y
+
+# 2. Cài Cypress làm devDependency
+npm install cypress --save-dev
+# (viết tắt: npm i -D cypress)
+
+# 3. Mở Cypress lần đầu (giao diện) - tự tạo cypress.config.js và thư mục cypress/
+npx cypress open
+
+# 4. Chạy test ở chế độ headless (không giao diện, dùng cho CI)
+npx cypress run
+
+# 5. (Tuỳ chọn) Kiểm tra cài đặt
+npx cypress verify
+npx cypress version
+
+# 6. (Linux) Nếu báo thiếu thư viện hệ thống, cài thêm (Ubuntu/Debian):
+# sudo apt-get install libgtk2.0-0t64 libgtk-3-0t64 libgbm-dev libnotify-dev libnss3 libxss1 libasound2t64 libxtst6 xauth xvfb
