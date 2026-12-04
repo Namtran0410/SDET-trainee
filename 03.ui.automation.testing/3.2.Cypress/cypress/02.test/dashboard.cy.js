@@ -15,6 +15,14 @@ describe('Example test', ()=> {
         ],
         LastEvaluatedKey: { id: '3' },
     }
+    const mockDataPage2 = {
+        Items: [
+            { cat: 'phone', desc: 'Mock desc', id: 1, img: 'imgs/galaxy_s7.jpg',  price: 100.0, title: 'Mock Phone D' },
+            { cat: 'phone', desc: 'Mock desc', id: 2, img: 'imgs/Lumia_1521.jpg', price: 200.0, title: 'Mock Phone E' },
+            { cat: 'notebook', desc: 'Mock desc', id: 3, img: 'imgs/sony_vaio_6.jpg', price: 300.0, title: 'Mock Laptop F' },
+        ],
+        LastEvaluatedKey: { id: '3' },
+    }
     const mockDataView = {"cat":"phone","desc":"Mock desc","id":1,"img":"imgs/galaxy_s6.jpg","price":100.0,"title":"Mock Phone A"}
 
     // ===== Happy case =====
@@ -95,7 +103,6 @@ describe('Example test', ()=> {
         const filterBy = "phone"
         const filterData = mockData.Items.filter(item => item.cat == filterBy)
         const filterBodyResponse = {Items: filterData}
-        console.log(filterBodyResponse)
         const category = "Phones"
         const expectedVisible = filterData.map(item => item.title)
         
@@ -118,8 +125,22 @@ describe('Example test', ()=> {
     })
 
     it("DB-007| UI| Click Next button show items of next page", ()=> {
+        const expectedPagination = mockDataPage2.Items.map(item=> item.title)
+        cy.intercept("GET", "**/entries", {statusCode: 200, body: mockData}).as("getEntries")
+        cy.intercept("POST", "**/pagination", {statusCode: 200, body: mockDataPage2}).as("getEntriesPagination")
+        
+        cy.visit("/")
+        cy.wait("@getEntries")
 
-    })
+        cy.getByRole("button", {name: "Next"}).click()
+        cy.url().should('eq','https://www.demoblaze.com/')
+        
+        cy.wait("@getEntriesPagination").its("request.body").should("deep.include", {"id":`${mockData.LastEvaluatedKey.id}`})
+        cy.get("#tbodyid .card-title").should(items => {
+            const itemsName = [...items].map((el)=> el.innerText.trim())
+            expect(itemsName).to.deep.equal(expectedPagination)
+        })
+    })  
 
     // ===== Edge case =====
     it("DB-008| UI| Dashboard show no item when API return empty list", ()=> {
