@@ -3,9 +3,7 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
+  "scripts": {},
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Namtran0410/SDET-trainee.git"
@@ -19,6 +17,7 @@
   },
   "homepage": "https://github.com/Namtran0410/SDET-trainee#readme",
   "devDependencies": {
+    "@playwright/test": "^1.65.1",
     "@types/dotenv": "^6.1.1",
     "@types/k6": "^2.4.0",
     "@types/node": "^26.6.7",
@@ -27,6 +26,7 @@
   "dependencies": {
     "dotenv": "^18.0.10",
     "k6": "^0.0.0",
+    "playwright": "^1.65.1",
     "zaproxy": "^2.0.0-rc.7"
   }
 }

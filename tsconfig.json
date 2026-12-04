@@ -8,6 +8,6 @@
     "noEmit": true,
     "types": ["node", "k6"]
   },
-  "include": ["**/*.ts"],
+  "include": ["**/*.ts", "11.microservice.contract.testing/wiremock/00.demo/00.demo.wiremock.ts"],
   "exclude": ["node_modules"]
 }
