@@ -167,7 +167,31 @@ describe('Cart', ()=> {
     })
 
     it("CT-006| UI| Click Place Order open order form", ()=> {
+        const products = mockData.Items.slice(2)
+        
+        // intercept
+        cy.intercept("POST", "**/viewcart", (req)=>{
+            // cần trả về 1 object dạng Items: object
+            const product = products.map((item, index) =>({
+                cookie: "mock",
+                id: `cart-${index+1}`,
+                prod_id: item.id
+            }))
+            req.reply({
+                statusCode: 200,
+                body: {Items: product}
+            })
+        }).as("viewCart")
 
+        cy.intercept("POST","**/view", (req)=> {
+            // cần trả về 2 api có cùng format nhưng khác nhau id có dạng {id: number}
+            req.reply({
+                statusCode: 200,
+                body: products.find(item=> item.id == req.body.id)
+            })
+        }).as("view")
+
+        cy.visit("/cart.html")
     })
 
     // ===== Edge case =====
