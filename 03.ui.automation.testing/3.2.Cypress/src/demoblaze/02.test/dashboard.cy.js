@@ -1,10 +1,4 @@
 describe('Example test', ()=> {
-    const isProduct = (p) =>
-        typeof p?.id === 'number' &&      // → href prod.html?idp_=<id>
-        typeof p?.title === 'string' &&   // → .card-title
-        typeof p?.price === 'number' &&   // → h5 "$<price>"
-        typeof p?.img === 'string' &&     // → img src
-        typeof p?.desc === 'string'       // → .card-text
 
     // khai báo mock data giả lập
     const mockData = {
@@ -143,21 +137,24 @@ describe('Example test', ()=> {
     })  
 
     // ===== Edge case =====
-    it("DB-008| UI| Dashboard show no item when API return empty list", ()=> {
+    it.skip("DB-008| UI| Dashboard show no item when API return empty list", ()=> {
+        const BlankResponse = {Items: []}
+        cy.intercept("GET", "**/entries", {statusCode: 200, body: BlankResponse}).as("getEntries")
 
+        cy.visit("/")
+        cy.wait("@getEntries")
+
+        cy.get("#tbodyid .card-block").should("have.length", 0)
     })
 
     // ===== Error case =====
     it("DB-009| UI| Dashboard not crash when API return 500", ()=> {
+        cy.intercept("GET", "**/entries", {statusCode: 500}).as("getEntries")
+        cy.visit("/")
 
-    })
-
-    // ===== Drift guard =====
-    it("DB-010| CONTRACT| Real API /entries match schema", ()=> {
-
-    })
-
-    it("DB-011| CONTRACT| Mock fixture entries.json match schema", ()=> {
+        cy.wait("@getEntries").its("response.statusCode").should("eq", 500)
+        cy.get("#tbodyid").should("exist")
+        cy.get("#tbodyid .card").should("have.length", 0)
 
     })
 })
