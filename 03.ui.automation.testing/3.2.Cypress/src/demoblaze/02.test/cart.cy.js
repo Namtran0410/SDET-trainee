@@ -191,17 +191,53 @@ describe('Cart', ()=> {
             })
         }).as("view")
 
+        // check cart visible
         cy.visit("/cart.html")
+        cy.wait("@viewCart").its("response.statusCode").should("eq", 200)
+        cy.wait("@view").its("response.statusCode").should("eq", 200)
+
+        cy.contains("#tbodyid tr", "Mock Laptop C").should("be.visible")
+
+        // click on place order and check 
+        cy.getByRole("button", {name: "Place Order"}).click()
+        cy.get("#orderModal").should("be.visible")
+        cy.get("#orderModalLabel").should("have.text", "Place order")
+    })
     })
 
     // ===== Edge case =====
     it("CT-007| UI| Cart show no product and empty total when cart is empty", ()=> {
+        const products = []
 
+        // intercept
+        cy.intercept("POST", "/viewcart", (req)=>{
+            req.reply({
+                statusCode: 200,
+                body: {Items: products}
+            })
+        }).as("viewCart")
+
+        cy.visit("/cart.html")
+        cy.wait("@viewCart").its("response.statusCode").should("eq", 200)
+        cy.get("#tbodyid tr").should((els)=>{
+            expect(els.length).to.equal(0)
+        })
     })
 
     // ===== Error case =====
     it("CT-008| UI| Cart not crash when API return 500", ()=> {
+        // intercept
+        cy.intercept("POST", "**/viewcart", (req)=> {
+            req.reply({
+                statusCode: 500,
+                body: {error: "server error"}
+            })
+        }).as("viewCart")
 
+        cy.visit("/cart.html")
+        cy.wait("@viewCart").its("response.statusCode").should("eq", 500)
+        cy.wait(5000)
+        
     })
 
     // ===== Drift guard =====
@@ -212,4 +248,3 @@ describe('Cart', ()=> {
     it("CT-010| CONTRACT| Mock fixture viewcart.json match schema", ()=> {
 
     })
-})
